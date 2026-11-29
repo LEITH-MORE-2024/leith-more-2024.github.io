@@ -95,7 +95,7 @@ window.SITE = {
   members: [
     { name: '高林夢歩', reading: 'Mua Takabayashi', part: 'Guitar / Vocal', role: '作詞・作曲', age: '', photo: 'images/member-takabayashi.jpg?v=89fe6104', bio: '' },
     { name: '今村恵也', reading: 'Keiya Imamura', part: 'Keyboard / Synthesizer', role: '作詞・作曲', age: '', photo: 'images/member-imamura.jpg?v=abf52744', bio: '' },
-    { name: '志庵',     reading: 'Cyan', part: 'Drums', role: 'マネジメントリーダー', age: '', photo: 'images/member-cyan.jpg?v=c4902419', bio: '' },
+    { name: '志庵',     reading: 'Cyan', part: 'Drums', role: 'マネジメントリーダー', age: '', photo: 'images/member-cyan.jpg?v=86ae1dc9', bio: '' },
   ],
 
   /* ---------- 作品（YouTube） ----------
