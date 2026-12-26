@@ -163,6 +163,7 @@ window.SITE = {
     { type: 'LIVE',    date: '2027-01-10', title: '代々木Labo', note: '', ticket: 'https://forms.gle/XWMeLFsjFNyP8giN7' },
     { type: 'LIVE',    date: '2027-01-24', title: '代々木Labo', note: '', ticket: 'https://forms.gle/6HT4sVdkApjhBFQs5' },
     { type: 'LIVE',    date: '2027-01-31', title: '新宿Nine Spices', note: 'EMERGENZA FESTIVAL 予選', ticket: 'https://forms.gle/YGwa12mHPPPar4Mm6' },
+    { type: 'LIVE',    date: '2027-04-04', title: '新宿ANTIKNOCK', note: '', ticket: '' },
   ],
 
   /* ---------- 配信リンク ----------
