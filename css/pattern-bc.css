@@ -176,3 +176,10 @@ body.pat-bc.is-ready .gc-bar { height: var(--bar); }
   .pat-bc .next-live__venue { flex: 1 1 auto; min-width: 0; font-size: 14px; letter-spacing: .06em; line-height: 1.35; }
   .pat-bc .next-live__cta { flex: none; font-size: 10px; letter-spacing: .2em; padding: 9px 12px; }
 }
+
+/* 映像が1本だけの段（PV）：Music Video と同じ大きさで中央に */
+.pat-bc .work-row--single .work-row__grid { justify-content: center; }
+@media (min-width: 701px) {
+  .pat-bc .work-row--single .work-row__grid { display: flex; }
+  .pat-bc .work-row--single .work { flex: none; width: calc((100% - clamp(20px, 2.4vw, 40px)) / 2); }
+}

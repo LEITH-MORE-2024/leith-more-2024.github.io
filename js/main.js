@@ -203,7 +203,7 @@
     </article>`;
   }).join('');
 
-  // works（Music Video と Song に分けて表示）
+  // works（Music Video・PV・Song に分けて表示）
   const workCard = (w, i) => {
     const id = ytId(w.url);
     return `
@@ -239,7 +239,7 @@
   };
   // 公開日（MV は MV公開日、Song は初回配信日）。活動歴に無いものは一番新しい扱い
   const workDate = (w) => {
-    const t = w.type === 'Music Video' ? 'MV' : 'RELEASE';
+    const t = w.type === 'Music Video' ? 'MV' : w.type === 'PV' ? 'PV' : 'RELEASE';
     const e = timeline.find((x) => x.type === t && x.title === w.title);
     return e ? e._d : new Date(8.64e15);
   };
@@ -255,15 +255,20 @@
     g.items.forEach((w, k) => { w._no = k + 1; });
     g.items.reverse();
   });
-  // Music Video を一番上に
-  workGroups.sort((a, b) => (b.type === 'Music Video') - (a.type === 'Music Video'));
+  // 段の順番：Music Video → PV → Song
+  const TYPE_ORDER = ['Music Video', 'PV'];
+  const typeRank = (t) => (TYPE_ORDER.indexOf(t) + 1) || TYPE_ORDER.length + 1;
+  workGroups.sort((a, b) => typeRank(a.type) - typeRank(b.type));
+  // 映像が1本だけの段は、2本並びの段と同じ大きさで中央に置く
+  const isVideo = (g) => TYPE_ORDER.includes(g.type);
+  const isSingle = (g) => isVideo(g) && g.items.length === 1;
   $('#worksRows').innerHTML = workGroups.map((g) => `
-    <div class="work-row" style="--cols:${g.items.length <= 5 ? g.items.length : (g.items.length % 3 === 0 ? 3 : g.items.length % 4 === 0 ? 4 : 5)}">
+    <div class="work-row${isSingle(g) ? ' work-row--single' : ''}" style="--cols:${isSingle(g) ? 2 : g.items.length <= 5 ? g.items.length : (g.items.length % 3 === 0 ? 3 : g.items.length % 4 === 0 ? 4 : 5)}">
       <div class="work-row__head" data-reveal>
         <h3 class="work-row__title">${esc(g.type)}</h3>
         <span class="work-row__count">${pad(g.items.length)}</span>
       </div>
-      ${OPTS.songLyrics && g.type !== 'Music Video'
+      ${OPTS.songLyrics && !isVideo(g)
         ? `<div class="song-list">${g.items.map(songCard).join('')}</div>`
         : `<div class="work-row__grid">${g.items.map(workCard).join('')}</div>`}
     </div>`).join('');
@@ -524,8 +529,8 @@
     $('#lyricNo').textContent = `${pad(no)} / ${pad(S.lyrics.length)}`;
     $('#lyricTitle').textContent = l.title;
     $('#lyricListen').innerHTML = songLinks(l.title) || storeLinks();
-    // 背景：その曲のジャケット（Song のサムネイル、なければ MV）を白黒で
-    const work = S.works.find((w) => w.title === l.title && w.type !== 'Music Video') || S.works.find((w) => w.title === l.title);
+    // 背景：その曲のジャケット（Song のサムネイル、なければ映像）を白黒で
+    const work = S.works.find((w) => w.title === l.title && !TYPE_ORDER.includes(w.type)) || S.works.find((w) => w.title === l.title);
     const thumbImg = work && $(`.work__media[data-yt="${ytId(work.url)}"] img`);
     const bg = $('#lyricBg');
     bg.style.backgroundImage = 'none';

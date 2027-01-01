@@ -100,10 +100,11 @@ window.SITE = {
 
   /* ---------- 作品（YouTube） ----------
      url に YouTube のリンクを貼るだけでサムネイルと再生プレーヤーが自動で作られます。
-     type ごと（Music Video / Song）に段を分けて表示（Music Video が上）。同じ type の中では上から順に並びます。 */
+     type ごと（Music Video / PV / Song）に段を分けて、この順に表示。同じ type の中では上から順に並びます。 */
   works: [
     { title: '悪繋ぎ',       type: 'Music Video', url: 'https://youtu.be/PimpmZ4SG1c?si=VyBBFwUKUozQ9MTy' },
     { title: '限りなく透明', type: 'Music Video', url: 'https://youtu.be/YfvhXssx_T0?si=SIbf-hINKK9F6YqE' },
+    { title: '蛹',           type: 'PV',          url: 'https://youtu.be/LETD7aNc5B0' },
     { title: '祈り',         type: 'Song',        url: 'https://youtu.be/hl4fh0CUTig?si=T8F4iA197aJlHRDn' },
     { title: '悪繋ぎ',       type: 'Song',        url: 'https://youtu.be/VleHNtf0t-I?si=nvDKhM8RFoPsRq3r' },
     { title: '人なみ',       type: 'Song',        url: 'https://youtu.be/2NBE_pLG3FU?si=Z2AfAlavrPvWD32t' },
